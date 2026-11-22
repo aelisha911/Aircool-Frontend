@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import HomepageRenderer from "./HomepageRenderer";
 import Seo from "./Seo";
+import HeroSection from "./HeroSection";
 
 function HomepageTwo() {
   return (
@@ -14,6 +15,7 @@ function HomepageTwo() {
       />
       {/* <Navbar /> */}
       <main className="flex-1">
+        {/* <HeroSection /> */}
         <HomepageRenderer />
       </main>
       {/* <Footer /> */}

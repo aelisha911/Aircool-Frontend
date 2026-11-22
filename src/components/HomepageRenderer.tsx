@@ -18,6 +18,80 @@ const HomepageRenderer = () => {
     menuButton?.addEventListener("click", toggleMenu);
     navigation?.addEventListener("click", closeMenu);
 
+    const revealTargets = document.querySelectorAll<HTMLElement>(
+      ".hero .wrap > *, .quick .wrap > *, .section-head, .grid-4 > *, .steps > *, .reviews > *, .reasons > *, .benefits-grid > *, .testimonial-grid > *, .areas .wrap > *, .commercial .wrap > *, .why .wrap > *, .guide .wrap > *, .guide .wrap > .panel, .contact .wrap > *, .faq-list > *, .footer-contact > *",
+    );
+
+    revealTargets.forEach((target, index) => {
+      if (target.parentElement?.classList.contains("grid-4") ||
+          target.parentElement?.classList.contains("steps") ||
+          target.parentElement?.classList.contains("benefits-grid") ||
+          target.parentElement?.classList.contains("testimonial-grid") ||
+          target.parentElement?.classList.contains("faq-list")) {
+        target.style.setProperty("--reveal-delay", `${(Array.from(target.parentElement.children).indexOf(target) % 4) * 90}ms`);
+      } else {
+        target.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 70}ms`);
+      }
+      target.classList.add("reveal");
+
+      if (target.classList.contains("frame")) {
+        target.classList.add("reveal-right");
+      }
+    });
+
+    const revealObserver = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? null
+      : new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+
+    if (revealObserver) {
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach((target) => target.classList.add("is-visible"));
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scrollProgress = document.createElement("div");
+    scrollProgress.className = "scroll-progress";
+    scrollProgress.setAttribute("aria-hidden", "true");
+    document.body.appendChild(scrollProgress);
+
+    let scrollFrame = 0;
+    const updateScrollEffects = () => {
+      scrollFrame = 0;
+      if (prefersReducedMotion) return;
+
+      const scrollTop = window.scrollY;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
+      scrollProgress.style.setProperty("--scroll-progress", String(progress));
+
+      const hero = document.querySelector<HTMLElement>(".hero");
+      if (hero) {
+        const heroRect = hero.getBoundingClientRect();
+        if (heroRect.bottom > 0 && heroRect.top < window.innerHeight) {
+          const offset = Math.min(28, Math.max(-28, scrollTop * 0.08));
+          hero.style.setProperty("--hero-offset", `${offset}px`);
+        }
+      }
+    };
+
+    const handleScroll = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollEffects);
+    };
+
+    if (!prefersReducedMotion) {
+      updateScrollEffects();
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", handleScroll);
+    }
+
     const formCleanups = Array.from(document.querySelectorAll<HTMLFormElement>("form[data-form]")).map((form) => {
       const handleSubmit = (event: SubmitEvent) => {
         event.preventDefault();
@@ -50,6 +124,11 @@ const HomepageRenderer = () => {
     return () => {
       menuButton?.removeEventListener("click", toggleMenu);
       navigation?.removeEventListener("click", closeMenu);
+      revealObserver?.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      scrollProgress.remove();
       formCleanups.forEach((cleanup) => cleanup());
     };
   }, []);
