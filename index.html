@@ -1,6 +1,32 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      if (window.location.pathname !== "/") {
+        document.documentElement.classList.add("non-home-route");
+      }
+    </script>
+    <style>
+      .non-home-route #root { visibility: hidden; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/inter-latin-v20.woff2") format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin-v12.woff2") format("woff2"); }
+      .initial-home { min-height: 100vh; background: #f9fafb; color: #151f28; font-family: Inter, system-ui, sans-serif; }
+      .initial-header { min-height: 76px; padding: 12px max(20px, calc((100% - 1200px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border-bottom: 1px solid #e3e8ef; }
+      .initial-header img { display: block; width: 116px; height: 52px; object-fit: contain; }
+      .initial-header a { color: #151f28; font-weight: 600; text-decoration: none; }
+      .initial-hero { padding: clamp(52px, 8vw, 96px) 20px; background: #1f4d84; color: #e6eef7; }
+      .initial-hero-content { max-width: 1200px; margin: 0 auto; }
+      .initial-tag { margin: 0 0 14px; color: #ffb070; font-size: .9rem; font-weight: 600; }
+      .initial-hero h1 { max-width: 760px; margin: 0 0 18px; color: #fff; font: 800 clamp(2rem, 4.4vw, 3.35rem)/1.18 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.01em; }
+      .initial-lead { max-width: 720px; margin: 0 0 26px; font-size: 1.08rem; line-height: 1.65; }
+      .initial-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+      .initial-ctas a { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 0 22px; border: 2px solid transparent; border-radius: 10px; color: #fff; font-weight: 600; text-decoration: none; }
+      .initial-ctas a:first-child { background: #f07818; }
+      .initial-ctas a:last-child { border-color: rgba(255,255,255,.55); }
+      @media (max-width: 600px) { .initial-header { min-height: 68px; } }
+    </style>
+    <link rel="preload" href="/fonts/inter-latin-v20.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-v12.woff2" as="font" type="font/woff2" crossorigin />
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NGPHXLZN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -57,7 +83,27 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="initial-home">
+        <header class="initial-header">
+          <a href="/" aria-label="Air Cool Dynamics home"><img src="/images/homepage-logo.webp" width="116" height="52" alt="Air Cool Dynamics" /></a>
+          <a href="tel:+611300019568">1300 019 568</a>
+        </header>
+        <main>
+          <section class="initial-hero" aria-labelledby="hero-title">
+            <div class="initial-hero-content">
+              <p class="initial-tag">&#9733; 5.0 on Google &middot; Local Enfield business</p>
+              <h1 id="hero-title">Air Conditioning Service &amp; Repairs Across Adelaide</h1>
+              <p class="initial-lead">Aircon blowing warm, leaking or overdue for its pre-summer service? Air Cool Dynamics services, repairs and installs ducted, split system and evaporative air conditioning, plus commercial refrigeration and coolrooms, for homes and businesses right across Adelaide and the surrounding suburbs.</p>
+              <div class="initial-ctas">
+                <a href="tel:+611300019568">Call 1300 019 568</a>
+                <a href="#quote">Get a free quote &rarr;</a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

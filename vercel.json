@@ -5,5 +5,43 @@
     { "source": "/HTML/ducted-air-conditioning-adelaide.html", "destination": "/services/central-ducted-air-conditioning", "permanent": true },
     { "source": "/HTML/ducted-gas-heating-adelaide.html", "destination": "/services/ducted-gas-heating-adelaide", "permanent": true },
     { "source": "/HTML/evaporative-air-conditioning-adelaide.html", "destination": "/services/evaporative-air-conditioning", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
   ]
 }

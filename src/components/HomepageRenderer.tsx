@@ -1,14 +1,70 @@
-import { useEffect } from "react";
-import homepageContent from "@/assets/homepage-content.html?raw";
+import { useEffect, useState } from "react";
+import homepageContentUrl from "@/assets/homepage-content.html?url";
+import HomepageInitial from "./HomepageInitial";
 
 const HomepageRenderer = () => {
+  const [homepageMarkup, setHomepageMarkup] = useState<string | null>(null);
+  const [hasLoadError, setHasLoadError] = useState(false);
+
   useEffect(() => {
+    let active = true;
+
+    const loadHomepageMarkup = async () => {
+      const response = await fetch(homepageContentUrl);
+      if (!response.ok) {
+        throw new Error(`Homepage content request failed with status ${response.status}`);
+      }
+
+      const markup = await response.text();
+      if (!markup.trim()) {
+        throw new Error("Homepage content response was empty");
+      }
+
+      if (active) setHomepageMarkup(markup);
+    };
+
+    void loadHomepageMarkup().catch((error: unknown) => {
+      if (!active) return;
+      console.error("Failed to load homepage content", error);
+      setHasLoadError(true);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!homepageMarkup) return;
+
     const menuButton = document.querySelector<HTMLButtonElement>(".menu-btn");
     const navigation = document.getElementById("nav");
+    const reviewsTrack = document.getElementById("google-reviews-track");
+    const previousReviewsButton = document.querySelector<HTMLButtonElement>("[data-reviews-previous]");
+    const nextReviewsButton = document.querySelector<HTMLButtonElement>("[data-reviews-next]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const closeMenu = () => {
       navigation?.classList.remove("open");
       menuButton?.setAttribute("aria-expanded", "false");
     };
+
+    const updateReviewControls = () => {
+      if (!reviewsTrack || !previousReviewsButton || !nextReviewsButton) return;
+
+      const maxScrollLeft = reviewsTrack.scrollWidth - reviewsTrack.clientWidth;
+      previousReviewsButton.disabled = reviewsTrack.scrollLeft <= 1;
+      nextReviewsButton.disabled = reviewsTrack.scrollLeft >= maxScrollLeft - 1;
+    };
+
+    const scrollReviews = (direction: -1 | 1) => {
+      if (!reviewsTrack) return;
+      reviewsTrack.scrollBy({
+        left: direction * reviewsTrack.clientWidth,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    };
+    const showPreviousReviews = () => scrollReviews(-1);
+    const showNextReviews = () => scrollReviews(1);
 
     const toggleMenu = () => {
       const isOpen = navigation?.classList.toggle("open") ?? false;
@@ -17,9 +73,14 @@ const HomepageRenderer = () => {
 
     menuButton?.addEventListener("click", toggleMenu);
     navigation?.addEventListener("click", closeMenu);
+    previousReviewsButton?.addEventListener("click", showPreviousReviews);
+    nextReviewsButton?.addEventListener("click", showNextReviews);
+    reviewsTrack?.addEventListener("scroll", updateReviewControls, { passive: true });
+    window.addEventListener("resize", updateReviewControls);
+    updateReviewControls();
 
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".hero .wrap > *, .quick .wrap > *, .section-head, .grid-4 > *, .steps > *, .reviews > *, .reasons > *, .benefits-grid > *, .testimonial-grid > *, .areas .wrap > *, .commercial .wrap > *, .why .wrap > *, .guide .wrap > *, .guide .wrap > .panel, .contact .wrap > *, .faq-list > *, .footer-contact > *",
+      ".quick .wrap > *, .section-head, .grid-4 > *, .steps > *, .reviews > *, .reasons > *, .benefits-grid > *, .testimonial-grid > *, .areas .wrap > *, .commercial .wrap > *, .why .wrap > *, .guide .wrap > *, .guide .wrap > .panel, .contact .wrap > *, .faq-list > *, .footer-contact > *",
     );
 
     revealTargets.forEach((target, index) => {
@@ -56,7 +117,6 @@ const HomepageRenderer = () => {
       revealTargets.forEach((target) => target.classList.add("is-visible"));
     }
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scrollProgress = document.createElement("div");
     scrollProgress.className = "scroll-progress";
     scrollProgress.setAttribute("aria-hidden", "true");
@@ -124,6 +184,10 @@ const HomepageRenderer = () => {
     return () => {
       menuButton?.removeEventListener("click", toggleMenu);
       navigation?.removeEventListener("click", closeMenu);
+      previousReviewsButton?.removeEventListener("click", showPreviousReviews);
+      nextReviewsButton?.removeEventListener("click", showNextReviews);
+      reviewsTrack?.removeEventListener("scroll", updateReviewControls);
+      window.removeEventListener("resize", updateReviewControls);
       revealObserver?.disconnect();
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
@@ -131,9 +195,11 @@ const HomepageRenderer = () => {
       scrollProgress.remove();
       formCleanups.forEach((cleanup) => cleanup());
     };
-  }, []);
+  }, [homepageMarkup]);
 
-  return <div dangerouslySetInnerHTML={{ __html: homepageContent }} />;
+  return homepageMarkup
+    ? <div dangerouslySetInnerHTML={{ __html: homepageMarkup }} />
+    : <HomepageInitial showLoadError={hasLoadError} />;
 };
 
 export default HomepageRenderer;
