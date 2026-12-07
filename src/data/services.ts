@@ -111,7 +111,7 @@ export const services: Service[] = [
 },
 
 {
-  slug: "split-type-air-conditioning-unit",
+  slug: "split-type-air-conditioning",
   title: "Split Type Air Conditioning Unit",
   shortDescription: "Modern split AC solutions designed for efficient and quiet cooling performance.",
   fullDescription: [

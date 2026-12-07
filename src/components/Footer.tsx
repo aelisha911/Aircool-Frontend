@@ -66,7 +66,7 @@ const Footer = () => {
       },
       {
         label: "Split Type AC Unit",
-        path: "/services/split-type-air-conditioning-unit",
+        path: "/services/split-type-air-conditioning",
       },
       {
         label: "Evaporative Air Conditioning",

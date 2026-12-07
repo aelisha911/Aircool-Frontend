@@ -24,6 +24,7 @@ const EvaporateAirConditioning = lazy(() => import("./components/EvaporateAirCon
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const SplitSystemInstallation = lazy(() => import("./components/SplitSystemInstallation"));
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -38,6 +39,8 @@ const App = () => (
             <Route path="/services/ducted-gas-heating-adelaide" element={<DuctedGasHeating />} />
             <Route path="/services/evaporative-air-conditioning" element={<EvaporateAirConditioning />} />
             <Route path="/services/evaporative-cooler" element={<Navigate to="/services/evaporative-air-conditioning" replace />} />
+            <Route path="/services/split-type-air-conditioning" element={<SplitSystemInstallation />} />
+            <Route path="/services/split-type-air-conditioning-unit" element={<Navigate to="/services/split-type-air-conditioning" replace />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
