@@ -1672,29 +1672,13 @@
     <div class="wrap">
       <div>
         <h2 id="quick-title">Get a free aircon quote</h2>
-        <p>Tell us what's happening and we'll call you back to book a time.</p>
+        <p>Tell us what you need and book your service online.</p>
       </div>
-      <form class="qform" data-form="quick" novalidate>
-        <label class="sr" for="q-name">Your name</label><input class="field" id="q-name" name="name" autocomplete="name"
-          placeholder="Your name" required>
-        <label class="sr" for="q-phone">Phone</label><input class="field" id="q-phone" name="phone" type="tel"
-          autocomplete="tel" placeholder="Phone" required>
-        <label class="sr" for="q-suburb">Suburb</label><input class="field" id="q-suburb" name="suburb"
-          autocomplete="address-level2" placeholder="Suburb">
-        <label class="sr" for="q-service">Service needed</label>
-        <select class="field" id="q-service" name="service">
-          <option value="">Service</option>
-          <option>Aircon service / maintenance</option>
-          <option>Aircon repair</option>
-          <option>New installation or replacement</option>
-          <option>Ducted air conditioning</option>
-          <option>Split system</option>
-          <option>Evaporative air conditioning</option>
-          <option>Commercial refrigeration / coolroom</option>
-          <option>Something else</option>
-        </select>
-        <button class="btn btn-primary" type="submit">Request a call back</button>
-      </form>
+      <div class="qform">
+        <a class="btn btn-primary" style="grid-column:1/-1;justify-self:end"
+          href="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
+          target="_blank" rel="noopener">Book online</a>
+      </div>
     </div>
   </section>
 
@@ -1729,31 +1713,8 @@
               conditioning &rarr;</a>
           </div>
         </article>
-<!-- Air Conditioning Service & Maintenance -->
-        <article class="card">
-          <div class="thumb"><img
-              src="/images/air-conditioning-service-homepage.webp"
-              width="640" height="427" loading="lazy"
-              alt="Technician servicing an outdoor air conditioning unit in Adelaide"></div>
-          <div class="body">
-            <h3>Air Conditioning Service &amp; Repairs</h3>
-            <p>We service and repair air conditioners across Adelaide and provide preventative maintenance. From routine cleaning and jet cleaning to fault diagnosis and component replacement, we keep your system running efficiently and reliably all year round.</p><a class="more" href="/services/service-maintenance">Book an
-              aircon service &rarr;</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="thumb"><img
-              src="/images/air-conditioning-repairs-homepage.webp"
-              width="640" height="427" loading="lazy" alt="Outdoor air conditioner unit awaiting repair"></div>
-          <div class="body">
-            <h3>Air Conditioning Repairs</h3>
-            <p>Fast AC repairs for warm air, water leaks, ice on the pipes, odd noises or an error code. We find the
-              fault on site, explain it in plain English and quote before any work starts.</p><a class="more"
-              href="#quote">Book an aircon repair &rarr;</a>
-          </div>
-        </article>
 
- <!-- Evaporative Air Conditioning -->
+         <!-- Evaporative Air Conditioning -->
         <article class="card">
           <div class="thumb"><img
               src="/images/evaporative-air-conditioning-homepage.webp"
@@ -1766,8 +1727,10 @@
               air conditioning &rarr;</a>
           </div>
         </article>
+
+         <!-- Ducted Gas Heating -->
         <article class="card">
-          <!-- Ducted Gas Heating -->
+      
           <div class="thumb"><img src="/images/ducted-gas-heating-service-adelaide.webp"
               alt="Ducted gas heating service in Adelaide" width="768" height="512" loading="lazy"></div>
           <div class="body">
@@ -1776,19 +1739,49 @@
             </p><a class="more" href="/services/ducted-gas-heating-adelaide">Ducted gas heating &rarr;</a>
           </div>
         </article>
-
-        <!-- Installation & Replacement -->
+              <!-- Installation & Replacement -->
         <article class="card">
           <div class="thumb"><img
               src="/images/aircon-installation-homepage.webp"
               width="474" height="316" loading="lazy" alt="Technician installing a wall-mounted air conditioner"></div>
           <div class="body">
-            <h3>Installation &amp; Replacement</h3>
-            <p>Correctly sized new systems: load calculation, installation and commissioning to Australian standards and
-              manufacturer requirements, with the old unit removed.</p><a class="more"
+            <h3>Air Conditioning Installation & Replacement</h3>
+            <p>Upgrade your comfort with professional air conditioning installation and replacement services across Adelaide. From split systems to ducted and commercial air conditioning, Air Cool Dynamics delivers energy-efficient solutions tailored to your property, requirements and budget.</p><a class="more"
               href="/services/installation-services">Aircon installation &rarr;</a>
           </div>
         </article>
+
+
+
+<!-- Air Conditioning Service & Maintenance -->
+        <article class="card">
+          <div class="thumb"><img
+              src="/images/air-conditioning-service-homepage.webp"
+              width="640" height="427" loading="lazy"
+              alt="Technician servicing an outdoor air conditioning unit in Adelaide"></div>
+          <div class="body">
+            <h3>Air Conditioning Service &amp; Repairs</h3>
+            <p>We service and repair air conditioners across Adelaide and provide preventative maintenance. From routine cleaning and jet cleaning to fault diagnosis and component replacement, we keep your system running efficiently and reliably all year round.</p><a class="more" href="/services/service-maintenance">Book an
+              aircon service &rarr;</a>
+          </div>
+        </article>
+        <!-- <article class="card">
+          <div class="thumb"><img
+              src="/images/air-conditioning-repairs-homepage.webp"
+              width="640" height="427" loading="lazy" alt="Outdoor air conditioner unit awaiting repair"></div>
+          <div class="body">
+            <h3>Air Conditioning Repairs</h3>
+            <p>Fast AC repairs for warm air, water leaks, ice on the pipes, odd noises or an error code. We find the
+              fault on site, explain it in plain English and quote before any work starts.</p><a class="more"
+              href="#quote">Book an aircon repair &rarr;</a>
+          </div>
+        </article> -->
+
+
+
+       
+
+  
 
         <!-- Commercial Refrigeration & Coolrooms -->
         <article class="card">
@@ -1796,9 +1789,8 @@
               src="/images/commercial-coolroom-service-homepage.webp"
               width="640" height="427" loading="lazy" alt="Commercial walk-in coolroom door"></div>
           <div class="body">
-            <h3>Commercial Refrigeration &amp; Coolrooms</h3>
-            <p>Coolroom, freezer room and commercial refrigeration installation, servicing and breakdown repairs for
-              food and hospitality businesses.</p><a class="more" href="/services/fridge-coolroom">Commercial
+            <h3>Commercial Air Conditioning</h3>
+            <p>At Air Cool Dynamics, we provide professional commercial air conditioning and HVAC solutions for businesses and industrial properties across Adelaide.</p><a class="more" href="/services/fridge-coolroom">Commercial
               refrigeration &rarr;</a>
           </div>
         </article>
@@ -1905,11 +1897,11 @@
   <section class="section" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Google reviews</span>
-        <h2 id="reviews-title">Rated 5.0 by Adelaide Customers</h2>
-        <div class="rating-bar"><span class="big">5.0</span><span class="stars"
-            aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Five-star rated on
-            Google</span></div>
+        <span class="eyebrow">GOOGLE CUSTOMER REVIEWS</span>
+        <h2 id="reviews-title">Trusted by Adelaide Homeowners & Businesses</h2>
+        <div class="rating-bar"><span class="big">5.0</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+        <p>Five-star rated on Google</p>
+        <p>Real customers. Genuine reviews. Quality service.</p>
       </div>
       <div class="reviews" id="google-reviews-track" role="group" aria-roledescription="carousel" aria-label="Google customer reviews" tabindex="0">
         <figure class="review" role="group" aria-roledescription="slide" aria-label="1 of 6">
@@ -2246,39 +2238,12 @@
         </ul>
       </div>
       <div class="form-card">
-        <h3>Request a free quote</h3>
-        <p class="sub">Tell us a little about the job and we'll call you back to confirm a time.</p>
-        <form data-form="full" novalidate>
-          <div class="form-grid">
-            <div><label for="f-name">Full name</label><input class="field" id="f-name" name="name" autocomplete="name"
-                required></div>
-            <div><label for="f-phone">Phone</label><input class="field" id="f-phone" name="phone" type="tel"
-                autocomplete="tel" required></div>
-            <div><label for="f-email">Email</label><input class="field" id="f-email" name="email" type="email"
-                autocomplete="email"></div>
-            <div><label for="f-suburb">Suburb</label><input class="field" id="f-suburb" name="suburb"
-                autocomplete="address-level2"></div>
-            <div class="full"><label for="f-service">Service needed</label>
-              <select class="field" id="f-service" name="service">
-                <option value="">Choose a service</option>
-                <option>Aircon service / maintenance</option>
-                <option>Aircon repair</option>
-                <option>New installation or replacement</option>
-                <option>Ducted air conditioning</option>
-                <option>Split system</option>
-                <option>Evaporative air conditioning</option>
-                <option>Commercial refrigeration / coolroom</option>
-                <option>Something else</option>
-              </select>
-            </div>
-            <div class="full"><label for="f-msg">What's happening with your system?</label><textarea class="field"
-                id="f-msg" name="message"
-                placeholder="e.g. Daikin split system in the lounge blowing warm air since yesterday"></textarea></div>
-            <div class="full"><button class="btn btn-accent" type="submit" style="width:100%">Send my request</button>
-            </div>
-          </div>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-        </form>
+        <h3>Book a Service Online</h3>
+        <p class="sub">Choose a service and send us your job details.</p>
+        <iframe
+          title="Air Cool Dynamics online service booking"
+          src="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
+          width="100%" height="900" loading="lazy" style="border:0"></iframe>
       </div>
     </div>
   </section>

@@ -1,37 +1,9 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { MapPin, Phone, Smartphone, Mail, Clock } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import contactHero from "@/assets/Contact-hero.jpeg";
-import { sendContactForm } from "@/services/api";
 
 const ContactPage = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", city: "", message: "" });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await sendContactForm(form);
-      toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
-      setForm({ name: "", email: "", phone: "", city: "", message: "" });
-    } catch {
-      toast({
-        title: "Failed to send",
-        description: "Please check backend server or API URL and try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -68,36 +40,14 @@ const ContactPage = () => {
               {/* Form */}
               <div className="lg:col-span-3">
                 <div className="bg-card rounded-xl p-6 md:p-8 card-elevated">
-                  <h2 className="text-2xl font-bold text-foreground mb-6">Send Us a Message</h2>
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="text-sm font-medium text-foreground mb-1.5 block">Full Name</label>
-                        <Input placeholder="enter your name..." value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
-                        <Input type="email" placeholder="enter your email..." value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-                      </div>
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="text-sm font-medium text-foreground mb-1.5 block">Phone</label>
-                        <Input type="tel" placeholder="enter your phone number..." value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-foreground mb-1.5 block">City</label>
-                        <Input placeholder="enter your city..." value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">Message</label>
-                      <Textarea placeholder="Tell us about your HVAC needs..." rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required />
-                    </div>
-                    <Button type="submit" size="lg" className="w-full sm:w-auto px-8" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : "Send Message"}
-                    </Button>
-                  </form>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">Book a Service Online</h2>
+                  <p className="text-muted-foreground mb-6">Choose a service and send us your job details.</p>
+                  <iframe
+                    title="Air Cool Dynamics online service booking"
+                    src="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
+                    className="w-full min-h-[900px] border-0"
+                    loading="lazy"
+                  />
                 </div>
               </div>
 

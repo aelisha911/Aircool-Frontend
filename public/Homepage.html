@@ -475,26 +475,13 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="wrap">
     <div>
       <h2 id="quick-title">Get a free aircon quote</h2>
-      <p>Tell us what's happening and we'll call you back to book a time.</p>
+      <p>Tell us what you need and book your service online.</p>
     </div>
-    <form class="qform" data-form="quick" novalidate>
-      <label class="sr" for="q-name">Your name</label><input class="field" id="q-name" name="name" autocomplete="name" placeholder="Your name" required>
-      <label class="sr" for="q-phone">Phone</label><input class="field" id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" required>
-      <label class="sr" for="q-suburb">Suburb</label><input class="field" id="q-suburb" name="suburb" autocomplete="address-level2" placeholder="Suburb">
-      <label class="sr" for="q-service">Service needed</label>
-      <select class="field" id="q-service" name="service">
-        <option value="">Service</option>
-        <option>Aircon service / maintenance</option>
-        <option>Aircon repair</option>
-        <option>New installation or replacement</option>
-        <option>Ducted air conditioning</option>
-        <option>Split system</option>
-        <option>Evaporative air conditioning</option>
-        <option>Commercial refrigeration / coolroom</option>
-        <option>Something else</option>
-      </select>
-      <button class="btn btn-primary" type="submit">Request a call back</button>
-    </form>
+    <div class="qform">
+      <a class="btn btn-primary" style="grid-column:1/-1;justify-self:end"
+        href="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
+        target="_blank" rel="noopener">Book online</a>
+    </div>
   </div>
 </section>
 
@@ -746,31 +733,12 @@ footer a:hover{color:#fff;text-decoration:underline}
       </ul>
     </div>
     <div class="form-card">
-      <h3>Request a free quote</h3>
-      <p class="sub">Tell us a little about the job and we'll call you back to confirm a time.</p>
-      <form data-form="full" novalidate>
-        <div class="form-grid">
-          <div><label for="f-name">Full name</label><input class="field" id="f-name" name="name" autocomplete="name" required></div>
-          <div><label for="f-phone">Phone</label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div><label for="f-email">Email</label><input class="field" id="f-email" name="email" type="email" autocomplete="email"></div>
-          <div><label for="f-suburb">Suburb</label><input class="field" id="f-suburb" name="suburb" autocomplete="address-level2"></div>
-          <div class="full"><label for="f-service">Service needed</label>
-            <select class="field" id="f-service" name="service">
-              <option value="">Choose a service</option>
-              <option>Aircon service / maintenance</option>
-              <option>Aircon repair</option>
-              <option>New installation or replacement</option>
-              <option>Ducted air conditioning</option>
-              <option>Split system</option>
-              <option>Evaporative air conditioning</option>
-              <option>Commercial refrigeration / coolroom</option>
-              <option>Something else</option>
-            </select></div>
-          <div class="full"><label for="f-msg">What's happening with your system?</label><textarea class="field" id="f-msg" name="message" placeholder="e.g. Daikin split system in the lounge blowing warm air since yesterday"></textarea></div>
-          <div class="full"><button class="btn btn-accent" type="submit" style="width:100%">Send my request</button></div>
-        </div>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
+      <h3>Book a Service Online</h3>
+      <p class="sub">Choose a service and send us your job details.</p>
+      <iframe
+        title="Air Cool Dynamics online service booking"
+        src="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
+        width="100%" height="900" loading="lazy" style="border:0"></iframe>
     </div>
   </div>
 </section>
