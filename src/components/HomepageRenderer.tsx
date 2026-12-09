@@ -42,6 +42,57 @@ const HomepageRenderer = () => {
     const reviewsTrack = document.getElementById("google-reviews-track");
     const previousReviewsButton = document.querySelector<HTMLButtonElement>("[data-reviews-previous]");
     const nextReviewsButton = document.querySelector<HTMLButtonElement>("[data-reviews-next]");
+    const tabCleanups = Array.from(document.querySelectorAll<HTMLElement>("[data-tabs]")).flatMap((tabGroup) => {
+      const tabs = Array.from(tabGroup.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const selectTab = (selectedTab: HTMLButtonElement, moveFocus = false) => {
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panelId = tab.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          panel?.toggleAttribute("hidden", !isSelected);
+        });
+
+        if (moveFocus) selectedTab.focus();
+      };
+      const cleanups = tabs.map((tab) => {
+        const handleClick = () => selectTab(tab);
+        const handleKeyDown = (event: KeyboardEvent) => {
+          const currentIndex = tabs.indexOf(tab);
+          let nextIndex: number;
+
+          switch (event.key) {
+            case "ArrowRight":
+              nextIndex = (currentIndex + 1) % tabs.length;
+              break;
+            case "ArrowLeft":
+              nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+              break;
+            case "Home":
+              nextIndex = 0;
+              break;
+            case "End":
+              nextIndex = tabs.length - 1;
+              break;
+            default:
+              return;
+          }
+
+          event.preventDefault();
+          selectTab(tabs[nextIndex], true);
+        };
+
+        tab.addEventListener("click", handleClick);
+        tab.addEventListener("keydown", handleKeyDown);
+        return () => {
+          tab.removeEventListener("click", handleClick);
+          tab.removeEventListener("keydown", handleKeyDown);
+        };
+      });
+
+      return cleanups;
+    });
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const closeMenu = () => {
       navigation?.classList.remove("open");
@@ -186,6 +237,7 @@ const HomepageRenderer = () => {
       navigation?.removeEventListener("click", closeMenu);
       previousReviewsButton?.removeEventListener("click", showPreviousReviews);
       nextReviewsButton?.removeEventListener("click", showNextReviews);
+      tabCleanups.forEach((cleanup) => cleanup());
       reviewsTrack?.removeEventListener("scroll", updateReviewControls);
       window.removeEventListener("resize", updateReviewControls);
       revealObserver?.disconnect();

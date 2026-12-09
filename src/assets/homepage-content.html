@@ -389,7 +389,7 @@
     /* background: url('hero-hvac.jpg') center/cover no-repeat; */
     /* background: linear-gradient(115deg, #12304f 0%, #1a416f 52%, #1f4d84 100%); */
     background-color: hsl(var(--foreground) / 0.7);
-   
+
     color: #e6eef7;
     overflow: hidden;
   }
@@ -912,6 +912,41 @@
     grid-column: 1/-1
   }
 
+  .system-tab-list {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line)
+  }
+
+  .system-tab {
+    flex: 0 0 auto;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    font: 600 1rem var(--body)
+  }
+
+  .system-tab[aria-selected="true"] {
+    border-bottom-color: var(--orange);
+    color: var(--navy)
+  }
+
+  .system-tab-panel[hidden] {
+    display: none
+  }
+
+  .system-tab-panel h4 {
+    margin: 0 0 .75em;
+    color: var(--ink);
+    font-family: var(--head);
+    font-size: 1.2rem
+  }
+
   .guide .wrap>*,
   .hero .wrap>*,
   .why .wrap>*,
@@ -1001,9 +1036,10 @@
     aspect-ratio: 3/2
   }
 
-  #commercial{
+  #commercial {
     display: none;
   }
+
   .commercial .frame img {
     width: 100%;
     height: 100%;
@@ -1598,9 +1634,8 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Air Cool Dynamics home"><img
-        src="/images/homepage-logo.webp"
-        width="116" height="52" alt="Air Cool Dynamics logo"></a>
+    <a class="brand" href="/" aria-label="Air Cool Dynamics home"><img src="/images/homepage-logo.webp" width="116"
+        height="52" alt="Air Cool Dynamics logo"></a>
     <nav class="main" id="nav" aria-label="Main">
       <ul>
         <li><a href="#services">Services</a></li>
@@ -1630,13 +1665,14 @@
 
   <!-- HERO: what we sell, for whom, where â€” answered in the first screen -->
   <section class="hero" aria-labelledby="hero-title">
-    
+
 
     <div class="wrap">
       <div>
         <p class="tag"><b>&#9733; 5.0</b> on Google &middot; Local Enfield business</p>
         <h1 id="hero-title">Air Conditioning Installation, Servicing & Repairs in Adelaide</h1>
-        <p class="lead">Air Cool Dynamics installs, services and repairs split systems, ducted air conditioning and evaporative cooling for homes and businesses across Adelaide.</p>
+        <p class="lead">Air Cool Dynamics installs, services and repairs split systems, ducted air conditioning and
+          evaporative cooling for homes and businesses across Adelaide.</p>
         <div class="ctas">
           <a class="btn btn-accent" href="tel:+611300019568"><svg class="ico" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1688,38 +1724,42 @@
       <div class="section-head">
         <span class="eyebrow">What we do</span>
         <h2 id="services-title">Reliable Air Conditioning Services in Adelaide for Homes & Businesses</h2>
-        <p>Looking for trusted air conditioning specialists in Adelaide? Our local team provides professional air conditioning installation, repairs, servicing and maintenance for residential and commercial properties. From routine maintenance to complete system replacements, we deliver reliable, affordable solutions to keep your home and workplace comfortable all year round.</p>
+        <p>Looking for trusted air conditioning specialists in Adelaide? Our local team provides professional air
+          conditioning installation, repairs, servicing and maintenance for residential and commercial properties. From
+          routine maintenance to complete system replacements, we deliver reliable, affordable solutions to keep your
+          home and workplace comfortable all year round.</p>
       </div>
       <div class="grid-4">
-<!-- Ducted air conditioning -->
-<article class="card">
-          <div class="thumb"><img
-              src="/images/ducted-air-conditioning-homepage.webp"
-              width="640" height="427" loading="lazy" alt="Ducted air conditioning ceiling vent"></div>
+        <!-- Ducted air conditioning -->
+        <article class="card">
+          <div class="thumb"><img src="/images/ducted-air-conditioning-homepage.webp" width="640" height="427"
+              loading="lazy" alt="Ducted air conditioning ceiling vent"></div>
           <div class="body">
             <h3>Ducted Air Conditioning</h3>
-            <p>At Air Cool Dynamics, we specialise in ducted reverse cycle air conditioning solutions designed to provide efficient heating and cooling throughout your home or business.</p><a class="more" href="/services/central-ducted-air-conditioning">Ducted air conditioning
+            <p>At Air Cool Dynamics, we specialise in ducted reverse cycle air conditioning solutions designed to
+              provide efficient heating and cooling throughout your home or business.</p><a class="more"
+              href="/services/central-ducted-air-conditioning">Ducted air conditioning
               &rarr;</a>
           </div>
         </article>
-<!-- Split Air Conditioning -->
+        <!-- Split Air Conditioning -->
         <article class="card">
-          <div class="thumb"><img
-              src="/images/split-system-air-conditioning-homepage.webp"
-              width="640" height="427" loading="lazy" alt="Split system air conditioner indoor and outdoor units"></div>
+          <div class="thumb"><img src="/images/split-system-air-conditioning-homepage.webp" width="640" height="427"
+              loading="lazy" alt="Split system air conditioner indoor and outdoor units"></div>
           <div class="body">
             <h3>Split System Air Conditioning</h3>
-            <p>Enjoy efficient and affordable year-round comfort with reverse cycle split system air conditioning. We provide professional installation, replacement, servicing and repairs across Adelaide, offering customised solutions from leading air conditioning brands.</p><a class="more" href="/services/split-type-air-conditioning">Split system air
+            <p>Enjoy efficient and affordable year-round comfort with reverse cycle split system air conditioning. We
+              provide professional installation, replacement, servicing and repairs across Adelaide, offering customised
+              solutions from leading air conditioning brands.</p><a class="more"
+              href="/services/split-type-air-conditioning">Split system air
               conditioning &rarr;</a>
           </div>
         </article>
 
-         <!-- Evaporative Air Conditioning -->
+        <!-- Evaporative Air Conditioning -->
         <article class="card">
-          <div class="thumb"><img
-              src="/images/evaporative-air-conditioning-homepage.webp"
-              width="640" height="427" loading="lazy"
-              alt="Roof-mounted evaporative air conditioner on an Adelaide home"></div>
+          <div class="thumb"><img src="/images/evaporative-air-conditioning-homepage.webp" width="640" height="427"
+              loading="lazy" alt="Roof-mounted evaporative air conditioner on an Adelaide home"></div>
           <div class="body">
             <h3>Evaporative Air Conditioning</h3>
             <p>Installation, servicing and repairs of evaporative systems, a low-running-cost way to cool a home through
@@ -1728,9 +1768,9 @@
           </div>
         </article>
 
-         <!-- Ducted Gas Heating -->
+        <!-- Ducted Gas Heating -->
         <article class="card">
-      
+
           <div class="thumb"><img src="/images/ducted-gas-heating-service-adelaide.webp"
               alt="Ducted gas heating service in Adelaide" width="768" height="512" loading="lazy"></div>
           <div class="body">
@@ -1739,29 +1779,30 @@
             </p><a class="more" href="/services/ducted-gas-heating-adelaide">Ducted gas heating &rarr;</a>
           </div>
         </article>
-              <!-- Installation & Replacement -->
+        <!-- Installation & Replacement -->
         <article class="card">
-          <div class="thumb"><img
-              src="/images/aircon-installation-homepage.webp"
-              width="474" height="316" loading="lazy" alt="Technician installing a wall-mounted air conditioner"></div>
+          <div class="thumb"><img src="/images/aircon-installation-homepage.webp" width="474" height="316"
+              loading="lazy" alt="Technician installing a wall-mounted air conditioner"></div>
           <div class="body">
             <h3>Air Conditioning Installation & Replacement</h3>
-            <p>Upgrade your comfort with professional air conditioning installation and replacement services across Adelaide. From split systems to ducted and commercial air conditioning, Air Cool Dynamics delivers energy-efficient solutions tailored to your property, requirements and budget.</p><a class="more"
+            <p>Upgrade your comfort with professional air conditioning installation and replacement services across
+              Adelaide. From split systems to ducted and commercial air conditioning, Air Cool Dynamics delivers
+              energy-efficient solutions tailored to your property, requirements and budget.</p><a class="more"
               href="/services/installation-services">Aircon installation &rarr;</a>
           </div>
         </article>
 
 
 
-<!-- Air Conditioning Service & Maintenance -->
+        <!-- Air Conditioning Service & Maintenance -->
         <article class="card">
-          <div class="thumb"><img
-              src="/images/air-conditioning-service-homepage.webp"
-              width="640" height="427" loading="lazy"
-              alt="Technician servicing an outdoor air conditioning unit in Adelaide"></div>
+          <div class="thumb"><img src="/images/air-conditioning-service-homepage.webp" width="640" height="427"
+              loading="lazy" alt="Technician servicing an outdoor air conditioning unit in Adelaide"></div>
           <div class="body">
             <h3>Air Conditioning Service &amp; Repairs</h3>
-            <p>We service and repair air conditioners across Adelaide and provide preventative maintenance. From routine cleaning and jet cleaning to fault diagnosis and component replacement, we keep your system running efficiently and reliably all year round.</p><a class="more" href="/services/service-maintenance">Book an
+            <p>We service and repair air conditioners across Adelaide and provide preventative maintenance. From routine
+              cleaning and jet cleaning to fault diagnosis and component replacement, we keep your system running
+              efficiently and reliably all year round.</p><a class="more" href="/services/service-maintenance">Book an
               aircon service &rarr;</a>
           </div>
         </article>
@@ -1779,18 +1820,19 @@
 
 
 
-       
 
-  
+
+
 
         <!-- Commercial Refrigeration & Coolrooms -->
         <article class="card">
-          <div class="thumb"><img
-              src="/images/air-conditioning-repairs-outdoor-unit.webp"
-              width="640" height="427" loading="lazy" alt="Commercial walk-in coolroom door"></div>
+          <div class="thumb"><img src="/images/air-conditioning-repairs-outdoor-unit.webp" width="640" height="427"
+              loading="lazy" alt="Commercial walk-in coolroom door"></div>
           <div class="body">
             <h3>Commercial Air Conditioning</h3>
-            <p>At Air Cool Dynamics, we provide professional commercial air conditioning and HVAC solutions for businesses and industrial properties across Adelaide.</p><a class="more" href="/services/fridge-coolroom">Commercial
+            <p>At Air Cool Dynamics, we provide professional commercial air conditioning and HVAC solutions for
+              businesses and industrial properties across Adelaide.</p><a class="more"
+              href="/services/fridge-coolroom">Commercial
               refrigeration &rarr;</a>
           </div>
         </article>
@@ -1818,7 +1860,9 @@
         <h2 id="why-title">Why Choose Air Cool Dynamics?</h2>
         <p>Adelaide’s Trusted Heating, Cooling & HVAC Specialists</p>
 
-          <p>Air Cool Dynamics is a locally owned and operated Adelaide business providing reliable air conditioning solutions for homes and businesses. We are committed to quality workmanship, transparent pricing, customer satisfaction and long-term comfort.</p>
+        <p>Air Cool Dynamics is a locally owned and operated Adelaide business providing reliable air conditioning
+          solutions for homes and businesses. We are committed to quality workmanship, transparent pricing, customer
+          satisfaction and long-term comfort.</p>
         <div class="reasons">
           <div class="reason">
             <div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1828,10 +1872,10 @@
               </svg></div>
             <div>
               <h3>15+ Years of Industry Experience</h3>
-              <p>Extensive experience in residential, commercial and industrial air conditioning installation, servicing, maintenance and repairs.</p>
+              <p>Extensive experience in residential, commercial and industrial air conditioning installation,
+                servicing, maintenance and repairs.</p>
             </div>
 
-            <!-- baki che  -->
           </div>
           <div class="reason">
             <div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1862,7 +1906,8 @@
               </svg></div>
             <div>
               <h3>Quality Workmanship & Warranty</h3>
-              <p>Professional installations using quality materials, backed by applicable manufacturer and installation warranties.
+              <p>Professional installations using quality materials, backed by applicable manufacturer and installation
+                warranties.
               </p>
             </div>
           </div>
@@ -1873,7 +1918,8 @@
               </svg></div>
             <div>
               <h3>Residential & Commercial Expertise</h3>
-              <p>Customised heating, cooling and ventilation solutions for homes, offices, retail shops, restaurants and industrial properties.</p>
+              <p>Customised heating, cooling and ventilation solutions for homes, offices, retail shops, restaurants and
+                industrial properties.</p>
             </div>
           </div>
           <div class="reason">
@@ -1883,7 +1929,8 @@
               </svg></div>
             <div>
               <h3>Reliable Local Service – Open 7 Days</h3>
-              <p>Proudly servicing Adelaide and surrounding suburbs, with flexible appointments and ongoing customer support.
+              <p>Proudly servicing Adelaide and surrounding suburbs, with flexible appointments and ongoing customer
+                support.
                 <br>Monday–Friday: 7 am–6 pm <br> Saturday–Sunday: 9 am–3 pm
               </p>
             </div>
@@ -1899,11 +1946,13 @@
       <div class="section-head">
         <span class="eyebrow">GOOGLE CUSTOMER REVIEWS</span>
         <h2 id="reviews-title">Trusted by Adelaide Homeowners & Businesses</h2>
-        <div class="rating-bar"><span class="big">5.0</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></div>
+        <div class="rating-bar"><span class="big">5.0</span><span class="stars"
+            aria-label="5 out of 5 stars">★★★★★</span></div>
         <p>Five-star rated on Google</p>
         <p>Real customers. Genuine reviews. Quality service.</p>
       </div>
-      <div class="reviews" id="google-reviews-track" role="group" aria-roledescription="carousel" aria-label="Google customer reviews" tabindex="0">
+      <div class="reviews" id="google-reviews-track" role="group" aria-roledescription="carousel"
+        aria-label="Google customer reviews" tabindex="0">
         <figure class="review" role="group" aria-roledescription="slide" aria-label="1 of 6">
           <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           <blockquote>&ldquo;Absolute exceptional service and very Technical<br>Priyank is a Gem.. I would highly
@@ -1958,8 +2007,10 @@
         </figure>
       </div>
       <div class="reviews-controls">
-          <button class="reviews-control" type="button" data-reviews-previous aria-label="Previous reviews" aria-controls="google-reviews-track" disabled>&lsaquo;</button>
-          <button class="reviews-control" type="button" data-reviews-next aria-label="Next reviews" aria-controls="google-reviews-track">&rsaquo;</button>
+        <button class="reviews-control" type="button" data-reviews-previous aria-label="Previous reviews"
+          aria-controls="google-reviews-track" disabled>&lsaquo;</button>
+        <button class="reviews-control" type="button" data-reviews-next aria-label="Next reviews"
+          aria-controls="google-reviews-track">&rsaquo;</button>
       </div>
       <p class="center mt"><a class="btn btn-outline" href="https://maps.google.com/?cid=5355875817751928353"
           target="_blank" rel="noopener">Read all our reviews on Google &rarr;</a></p>
@@ -1972,26 +2023,36 @@
       <div class="section-head">
         <span class="eyebrow">How it works</span>
         <h2 id="process-title">Air Conditioning Installation, Service & Repairs in Adelaide – Made Easy</h2>
-        <p>At AirCool Dynamics, we make air conditioning installation, servicing and repairs simple and stress-free. Whether you need a new air conditioner, routine maintenance or a reliable air conditioning repair, our local Adelaide team provides professional heating and cooling solutions for homes and businesses.</p>
+        <p>At AirCool Dynamics, we make air conditioning installation, servicing and repairs simple and stress-free.
+          Whether you need a new air conditioner, routine maintenance or a reliable air conditioning repair, our local
+          Adelaide team provides professional heating and cooling solutions for homes and businesses.</p>
 
-        <p>From your first enquiry to the completion of the job, we keep the process straightforward, with clear communication, transparent pricing and quality workmanship.</p>
+        <p>From your first enquiry to the completion of the job, we keep the process straightforward, with clear
+          communication, transparent pricing and quality workmanship.</p>
       </div>
       <ol class="steps">
         <li>
           <h3>Contact Us & Book an Appointment</h3>
-          <p>Get in touch with AirCool Dynamics to discuss your air conditioning or heating requirements. Whether you need a new air conditioning system, an existing unit repaired or regular maintenance, we will help arrange a suitable appointment across Adelaide.</p>
+          <p>Get in touch with AirCool Dynamics to discuss your air conditioning or heating requirements. Whether you
+            need a new air conditioning system, an existing unit repaired or regular maintenance, we will help arrange a
+            suitable appointment across Adelaide.</p>
         </li>
         <li>
           <h3>Professional Inspection & Assessment</h3>
-          <p>Our experienced air conditioning technicians assess your heating and cooling system to identify any issues and understand your requirements. We inspect your existing system, discuss suitable options and recommend practical solutions for your home or business.</p>
+          <p>Our experienced air conditioning technicians assess your heating and cooling system to identify any issues
+            and understand your requirements. We inspect your existing system, discuss suitable options and recommend
+            practical solutions for your home or business.</p>
         </li>
         <li>
           <h3>Transparent Quotation & Approval</h3>
-          <p>Before starting any work, we provide a clear quotation outlining the recommended air conditioning installation, replacement, servicing or repair work. You will know what to expect before approving the job, with no unnecessary surprises.</p>
+          <p>Before starting any work, we provide a clear quotation outlining the recommended air conditioning
+            installation, replacement, servicing or repair work. You will know what to expect before approving the job,
+            with no unnecessary surprises.</p>
         </li>
         <li>
           <h3>Professional Installation, Service & Repairs</h3>
-          <p>Once you approve the quotation, our team completes the agreed work with care and attention to detail. We test your air conditioning system, check its operation and ensure your property is left clean and tidy.
+          <p>Once you approve the quotation, our team completes the agreed work with care and attention to detail. We
+            test your air conditioning system, check its operation and ensure your property is left clean and tidy.
           </p>
         </li>
       </ol>
@@ -2004,33 +2065,48 @@
     <div class="section-head wrap" style="display:block">
       <span class="eyebrow">EXPERT AIR CONDITIONING ADVICE</span>
       <h2 id="guide-title">Should You Service, Repair or Replace Your Air Conditioner?</h2>
-      <p>Not sure whether your air conditioner needs servicing, repairs or replacement? AirCool Dynamics provides professional air conditioning advice and reliable heating and cooling solutions for homes and businesses across Adelaide.</p>
-      <p>Whether you need routine maintenance, a system upgrade or help choosing a new air conditioner, our team can help you find the right solution for your property.</p>
+      <p>Not sure whether your air conditioner needs servicing, repairs or replacement? AirCool Dynamics provides
+        professional air conditioning advice and reliable heating and cooling solutions for homes and businesses across
+        Adelaide.</p>
+      <p>Whether you need routine maintenance, a system upgrade or help choosing a new air conditioner, our team can
+        help you find the right solution for your property.</p>
     </div>
     <div class="wrap">
       <div class="panel">
         <h3>When Should You Service Your Air Conditioner?</h3>
         <ul class="ticks">
-          <li>Regular air conditioning servicing helps maintain energy efficiency, improve indoor air quality and reduce the risk of unexpected breakdowns.</li>
-          <li>We generally recommend annual servicing, depending on system usage and manufacturer requirements. Regular maintenance can help keep your air conditioner operating efficiently throughout Adelaide’s hot summers and cooler winter months.   </li>
-          <a href="https://aircooldynamics.com.au/services/service-maintenance" class="more">Explore Air Conditioning Maintenance →</a>
+          <li>Regular air conditioning servicing helps maintain energy efficiency, improve indoor air quality and reduce
+            the risk of unexpected breakdowns.</li>
+          <li>We generally recommend annual servicing, depending on system usage and manufacturer requirements. Regular
+            maintenance can help keep your air conditioner operating efficiently throughout Adelaide’s hot summers and
+            cooler winter months. </li>
+          <a href="https://aircooldynamics.com.au/services/service-maintenance" class="more">Explore Air Conditioning
+            Maintenance →</a>
         </ul>
-     
+
       </div>
       <div class="panel">
         <h3>When Does Your Air Conditioner Need Repairs?</h3>
-        <p class="answer">If your air conditioner is not cooling or heating properly, leaking water, making unusual noises or displaying error codes, a professional inspection can help identify the problem.</p>
+        <p class="answer">If your air conditioner is not cooling or heating properly, leaking water, making unusual
+          noises or displaying error codes, a professional inspection can help identify the problem.</p>
 
-         <p class="answer">Our air conditioning repair services in Adelaide help identify faults and recommend suitable solutions to restore your system’s performance.</p>
-       <a href="https://aircooldynamics.com.au/services/service-maintenance" class="more">Explore Air Conditioning Repairs →</a>  
+        <p class="answer">Our air conditioning repair services in Adelaide help identify faults and recommend suitable
+          solutions to restore your system’s performance.</p>
+        <a href="https://aircooldynamics.com.au/services/service-maintenance" class="more">Explore Air Conditioning
+          Repairs →</a>
 
         <h3 style="margin-top:22px">When Should You Replace Your Air Conditioner?</h3>
-        <p class="answer" style="margin:0">If your air conditioning system is ageing, experiencing frequent breakdowns or becoming expensive to operate, upgrading to a modern, energy-efficient air conditioner may be a better long-term investment.</p>
-        <p class="answer" style="margin:0">The right replacement depends on your property’s requirements, your existing system and your heating and cooling needs.</p>
-        <p class="answer" style="margin:0">AirCool Dynamics can help you compare suitable air conditioning options and choose a system that provides reliable comfort throughout the year.</p>
-        <a href="https://aircooldynamics.com.au/services/installation-services" class="more">Explore Installation &amp; Replacement →</a>
+        <p class="answer" style="margin:0">If your air conditioning system is ageing, experiencing frequent breakdowns
+          or becoming expensive to operate, upgrading to a modern, energy-efficient air conditioner may be a better
+          long-term investment.</p>
+        <p class="answer" style="margin:0">The right replacement depends on your property’s requirements, your existing
+          system and your heating and cooling needs.</p>
+        <p class="answer" style="margin:0">AirCool Dynamics can help you compare suitable air conditioning options and
+          choose a system that provides reliable comfort throughout the year.</p>
+        <a href="https://aircooldynamics.com.au/services/installation-services" class="more">Explore Installation &amp;
+          Replacement →</a>
       </div>
-      <div class="panel wide">
+      <!-- <div class="panel wide">
         <h3>Ducted, split system or evaporative: which suits your property?</h3>
         <div class="tbl-wrap">
           <table>
@@ -2064,8 +2140,65 @@
             </tbody>
           </table>
         </div>
+      </div> -->
+      <div class="panel wide">
+        <h3>Ducted, Split System or Evaporative Cooling – Which Is Right for Your Property?</h3>
+        <p>Choosing the right air conditioning system depends on your property size, layout, budget and heating and
+          cooling requirements.</p>
+        <p>AirCool Dynamics helps Adelaide homeowners and businesses find suitable heating and cooling solutions for
+          their properties, whether you need whole-home comfort or temperature control for individual rooms.</p>
+        <div class="system-tabs" data-tabs>
+          <div class="system-tab-list" role="tablist" aria-label="Air conditioning systems">
+            <button class="system-tab" id="system-tab-ducted" type="button" role="tab"
+              aria-controls="system-panel-ducted" aria-selected="true" tabindex="0">Ducted</button>
+            <button class="system-tab" id="system-tab-split" type="button" role="tab"
+              aria-controls="system-panel-split" aria-selected="false" tabindex="-1">Split System</button>
+            <button class="system-tab" id="system-tab-evaporative" type="button" role="tab"
+              aria-controls="system-panel-evaporative" aria-selected="false" tabindex="-1">Evaporative Cooling</button>
+          </div>
+          <div class="system-tab-panel" id="system-panel-ducted" role="tabpanel"
+            aria-labelledby="system-tab-ducted" tabindex="0">
+            <h4>Ducted Reverse Cycle Air Conditioning</h4>
+            <p>Ducted reverse cycle air conditioning is ideal for whole-home heating and cooling.</p>
+            <p>These systems distribute conditioned air throughout your property using ceiling or floor outlets.
+              Depending on the system and configuration, zoning can allow you to control temperatures in different
+              areas of your home.</p>
+            <p>Ducted air conditioning is a popular choice for homeowners looking for a discreet, integrated heating and
+              cooling solution.</p>
+            <a href="https://aircooldynamics.com.au/services/central-ducted-air-conditioning" class="more">Explore
+              Ducted Air Conditioning →</a>
+          </div>
+          <div class="system-tab-panel" id="system-panel-split" role="tabpanel"
+            aria-labelledby="system-tab-split" tabindex="0" hidden>
+            <h4>Split System Air Conditioning</h4>
+            <p>Split system air conditioning is ideal for bedrooms, living areas, apartments, offices and other
+              individual rooms.</p>
+            <p>These systems provide heating and cooling for specific areas without requiring ductwork throughout the
+              property.</p>
+            <p>Split systems can be a practical option for homeowners and businesses looking for an affordable way to
+              improve comfort in selected spaces.</p>
+            <a href="https://aircooldynamics.com.au/services/split-type-air-conditioning-unit" class="more">Explore
+              Split System Air Conditioning →</a>
+          </div>
+          <div class="system-tab-panel" id="system-panel-evaporative" role="tabpanel"
+            aria-labelledby="system-tab-evaporative" tabindex="0" hidden>
+            <h4>Evaporative Cooling</h4>
+            <p>Evaporative cooling is a popular option for Adelaide homes, particularly during hot, dry summer weather.
+            </p>
+            <p>These systems cool incoming air by passing it through water-saturated cooling pads before distributing
+              it throughout the property.</p>
+            <p>Evaporative cooling can provide a fresh flow of cooled air and is often considered by homeowners looking
+              for an alternative to refrigerated air conditioning.</p>
+            <p>The suitability of an evaporative cooling system depends on your property, local climate conditions and
+              cooling requirements.</p>
+            <a href="https://aircooldynamics.com.au/services/evaporative-air-conditioning" class="more">Explore
+              Evaporative Cooling →</a>
+          </div>
+        </div>
       </div>
+      <div class="panel wide"><h3>Need Help Choosing the Right Air Conditioning System?</h3><p>Not sure which heating and cooling system is right for your home or business?</p><p>AirCool Dynamics provides professional air conditioning advice, installation, servicing and repairs across Adelaide.</p><p>Contact our team to discuss your requirements and receive a suitable recommendation for your property.</p><a href="tel:+611300019568">Call AirCool Dynamics</a> or <a href="#quote">Request a Free Quote Today.</a></div>
     </div>
+
   </section>
 
   <!-- COMMERCIAL -->
@@ -2088,10 +2221,8 @@
         </ul>
         <a class="btn btn-primary" href="/services/fridge-coolroom">Commercial refrigeration services</a>
       </div>
-      <div class="frame"><img
-          src="/images/commercial-coolroom-service-homepage.webp"
-          width="640" height="427" loading="lazy"
-          alt="Stainless steel commercial coolroom serviced by Air Cool Dynamics"></div>
+      <div class="frame"><img src="/images/commercial-coolroom-service-homepage.webp" width="640" height="427"
+          loading="lazy" alt="Stainless steel commercial coolroom serviced by Air Cool Dynamics"></div>
     </div>
   </section>
 
@@ -2101,15 +2232,20 @@
       <div>
         <span class="eyebrow">AREAS WE SERVICE</span>
         <h2 id="areas-title">Air Conditioning Services Across Adelaide & Surrounding Suburbs</h2>
-        <p>Based in Enfield, Air Cool Dynamics provides professional air conditioning installation, replacement, servicing, maintenance and repairs across metropolitan Adelaide and surrounding areas.</p>
+        <p>Based in Enfield, Air Cool Dynamics provides professional air conditioning installation, replacement,
+          servicing, maintenance and repairs across metropolitan Adelaide and surrounding areas.</p>
 
-        <p>We deliver reliable residential, commercial and industrial heating and cooling solutions, with local expertise, quality workmanship and professional customer service.</p>
+        <p>We deliver reliable residential, commercial and industrial heating and cooling solutions, with local
+          expertise, quality workmanship and professional customer service.</p>
 
-        <p>Whether you are located in Adelaide CBD, the northern, southern, eastern or western suburbs, our team is here to help.</p>
+        <p>Whether you are located in Adelaide CBD, the northern, southern, eastern or western suburbs, our team is here
+          to help.</p>
 
         <div class="area-groups">
           <details>
-            <summary><h3>Inner north &amp; city</h3></summary>
+            <summary>
+              <h3>Inner north &amp; city</h3>
+            </summary>
             <ul>
               <li>Adelaide CBD</li>
               <li>Enfield</li>
@@ -2120,7 +2256,9 @@
             </ul>
           </details>
           <details>
-            <summary><h3>Northern suburbs</h3></summary>
+            <summary>
+              <h3>Northern suburbs</h3>
+            </summary>
             <ul>
               <li>Salisbury</li>
               <li>Mawson Lakes</li>
@@ -2131,7 +2269,9 @@
             </ul>
           </details>
           <details>
-            <summary><h3>North-east</h3></summary>
+            <summary>
+              <h3>North-east</h3>
+            </summary>
             <ul>
               <li>Modbury</li>
               <li>Golden Grove</li>
@@ -2140,7 +2280,9 @@
             </ul>
           </details>
           <details>
-            <summary><h3>Eastern suburbs</h3></summary>
+            <summary>
+              <h3>Eastern suburbs</h3>
+            </summary>
             <ul>
               <li>Norwood</li>
               <li>Payneham</li>
@@ -2149,7 +2291,9 @@
             </ul>
           </details>
           <details>
-            <summary><h3>Western suburbs</h3></summary>
+            <summary>
+              <h3>Western suburbs</h3>
+            </summary>
             <ul>
               <li>Woodville</li>
               <li>Port Adelaide</li>
@@ -2161,7 +2305,9 @@
             </ul>
           </details>
           <details>
-            <summary><h3>South &amp; Hills</h3></summary>
+            <summary>
+              <h3>South &amp; Hills</h3>
+            </summary>
             <ul>
               <li>Unley</li>
               <li>Mitcham</li>
@@ -2188,7 +2334,112 @@
 
   <!-- FAQ -->
 
- <section class="section" id="faq" aria-labelledby="faq-title" style="background:var(--surface)"><div class="wrap"><div class="section-head"><span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span><h2 id="faq-title">Air Conditioning FAQs – Adelaide</h2><p>Have questions about air conditioning installation, servicing or repairs? Find answers to some of the most common questions about our heating and cooling services across Adelaide.</p></div><div class="faq-list"><details open="open"><summary><h3>What air conditioning services does AirCool Dynamics provide?</h3></summary><div class="a"><p>AirCool Dynamics provides residential and commercial air conditioning services across Adelaide, including air conditioning installation, replacement, servicing, repairs and maintenance. We work with ducted, split system and evaporative cooling systems to help keep your property comfortable throughout the year.</p></div></details><details><summary><h3>Which Adelaide suburbs do you service?</h3></summary><div class="a"><p>We provide air conditioning services across Adelaide and surrounding suburbs, including residential and commercial properties. Contact our team to confirm whether we service your location.</p></div></details><details><summary><h3>Do you provide free air conditioning quotes?</h3></summary><div class="a"><p>Yes, we provide free quotes for air conditioning installations and replacements. Contact our team to discuss your requirements and arrange a suitable assessment.</p></div></details><details><summary><h3>How do I book an air conditioning service or repair?</h3></summary><div class="a"><p>Booking is simple. Contact AirCool Dynamics by phone or through our online enquiry form. Our team will discuss your requirements and help arrange a suitable appointment.</p></div></details><details><summary><h3>Do you provide residential and commercial air conditioning services?</h3></summary><div class="a"><p>Yes, we provide heating and cooling solutions for both residential and commercial properties across Adelaide. Whether you need a new air conditioning system for your home or servicing for your business, we can help.</p></div></details><details><summary><h3>Can you help me choose the right air conditioning system?</h3></summary><div class="a"><p>Yes, we can help you select a suitable heating and cooling system based on your property’s size, layout, comfort requirements and budget. We provide advice on ducted, split system and evaporative cooling options.</p></div></details><details><summary><h3>Do you install new air conditioning systems and replace existing units?</h3></summary><div class="a"><p>Yes, we provide new air conditioning installations and replacement services across Adelaide. Our team can assess your property and recommend suitable options based on your heating and cooling requirements.</p></div></details><details><summary><h3>Do you provide air conditioning servicing and maintenance?</h3></summary><div class="a"><p>Yes, we provide air conditioning servicing and maintenance to help keep your system operating efficiently. Regular maintenance can help identify potential issues and reduce the risk of unexpected breakdowns.</p></div></details><details><summary><h3>Can you repair an air conditioner that is not working properly?</h3></summary><div class="a"><p>Yes, we provide air conditioning repairs for systems experiencing problems such as poor cooling, unusual noises, water leaks or reduced airflow. Our technicians can inspect your system and recommend suitable repair options.</p></div></details><details><summary><h3>How can I get a quote for air conditioning installation in Adelaide?</h3></summary><div class="a"><p>You can contact AirCool Dynamics by phone or through our website to request a free installation quote. We will discuss your requirements and arrange an assessment to help determine a suitable heating and cooling solution for your property.</p></div></details></div></section>
+  <section class="section" id="faq" aria-labelledby="faq-title" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 id="faq-title">Air Conditioning FAQs – Adelaide</h2>
+        <p>Have questions about air conditioning installation, servicing or repairs? Find answers to some of the most
+          common questions about our heating and cooling services across Adelaide.</p>
+      </div>
+      <div class="faq-list">
+        <details open="open">
+          <summary>
+            <h3>What air conditioning services does AirCool Dynamics provide?</h3>
+          </summary>
+          <div class="a">
+            <p>AirCool Dynamics provides residential and commercial air conditioning services across Adelaide, including
+              air conditioning installation, replacement, servicing, repairs and maintenance. We work with ducted, split
+              system and evaporative cooling systems to help keep your property comfortable throughout the year.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Which Adelaide suburbs do you service?</h3>
+          </summary>
+          <div class="a">
+            <p>We provide air conditioning services across Adelaide and surrounding suburbs, including residential and
+              commercial properties. Contact our team to confirm whether we service your location.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Do you provide free air conditioning quotes?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we provide free quotes for air conditioning installations and replacements. Contact our team to
+              discuss your requirements and arrange a suitable assessment.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>How do I book an air conditioning service or repair?</h3>
+          </summary>
+          <div class="a">
+            <p>Booking is simple. Contact AirCool Dynamics by phone or through our online enquiry form. Our team will
+              discuss your requirements and help arrange a suitable appointment.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Do you provide residential and commercial air conditioning services?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we provide heating and cooling solutions for both residential and commercial properties across
+              Adelaide. Whether you need a new air conditioning system for your home or servicing for your business, we
+              can help.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Can you help me choose the right air conditioning system?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we can help you select a suitable heating and cooling system based on your property’s size, layout,
+              comfort requirements and budget. We provide advice on ducted, split system and evaporative cooling
+              options.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Do you install new air conditioning systems and replace existing units?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we provide new air conditioning installations and replacement services across Adelaide. Our team can
+              assess your property and recommend suitable options based on your heating and cooling requirements.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Do you provide air conditioning servicing and maintenance?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we provide air conditioning servicing and maintenance to help keep your system operating
+              efficiently. Regular maintenance can help identify potential issues and reduce the risk of unexpected
+              breakdowns.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>Can you repair an air conditioner that is not working properly?</h3>
+          </summary>
+          <div class="a">
+            <p>Yes, we provide air conditioning repairs for systems experiencing problems such as poor cooling, unusual
+              noises, water leaks or reduced airflow. Our technicians can inspect your system and recommend suitable
+              repair options.</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <h3>How can I get a quote for air conditioning installation in Adelaide?</h3>
+          </summary>
+          <div class="a">
+            <p>You can contact AirCool Dynamics by phone or through our website to request a free installation quote. We
+              will discuss your requirements and arrange an assessment to help determine a suitable heating and cooling
+              solution for your property.</p>
+          </div>
+        </details>
+      </div>
+  </section>
 
 
 
@@ -2240,8 +2491,7 @@
       <div class="form-card">
         <h3>Book a Service Online</h3>
         <p class="sub">Choose a service and send us your job details.</p>
-        <iframe
-          title="Air Cool Dynamics online service booking"
+        <iframe title="Air Cool Dynamics online service booking"
           src="https://book.servicem8.com/request_service_online_booking?strVendorUUID=f5ba8f84-5c70-4f1e-a1b5-22b37bd4d27b#01a220ab-66f0-7ae4-a353-4f812f68b7db"
           width="100%" height="900" loading="lazy" style="border:0"></iframe>
       </div>
@@ -2254,17 +2504,14 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="f-logo" href="/" aria-label="Air Cool Dynamics home"><img
-            src="/images/homepage-logo.webp"
-            width="103" height="46" alt="Air Cool Dynamics" loading="lazy"></a>
+        <a class="f-logo" href="/" aria-label="Air Cool Dynamics home"><img src="/images/homepage-logo.webp" width="103"
+            height="46" alt="Air Cool Dynamics" loading="lazy"></a>
         <p>Air conditioning service, repairs and installation for homes and businesses across all of Adelaide and the
           surrounding suburbs. Based in Enfield, SA.</p>
         <div class="accred">
           <p class="fh" style="margin:0">Accreditations</p>
-          <div class="logos"><img
-              src="/images/arc-logo-homepage.webp"
-              width="127" height="40" alt="Australian Refrigeration Council ARC logo"><img
-              src="/images/master-builders-logo-homepage.webp"
+          <div class="logos"><img src="/images/arc-logo-homepage.webp" width="127" height="40"
+              alt="Australian Refrigeration Council ARC logo"><img src="/images/master-builders-logo-homepage.webp"
               width="129" height="40" alt="Master Builders SA logo"></div>
           <p>ABN 98 460 798 152<br>SA licence BLD353665<br>Refrigerant Trading Authorisation AU069541</p>
         </div>
@@ -2298,9 +2545,6 @@
       <div>
         <p class="fh">Contact</p>
         <ul>
-          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 shrink-0 text-background/70 group-hover:text-background"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
-
-          </path><circle cx="12" cy="10" r="3"></circle></svg> -->
           <li>1/3 Eversley Ave, Enfield SA 5085</li>
           <li><a href="tel:+611300019568">1300 019 568</a></li>
           <li><a href="tel:+61490089857">0490 089 857</a></li>
