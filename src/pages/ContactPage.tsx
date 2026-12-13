@@ -1,11 +1,10 @@
 import { MapPin, Phone, Smartphone, Mail, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import contactHero from "@/assets/Contact-hero.jpeg";
 
 const ContactPage = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       <Navbar />
       <main className="flex-1">
         <section className="relative overflow-hidden py-20 md:py-28">
@@ -95,7 +94,6 @@ const ContactPage = () => {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 };

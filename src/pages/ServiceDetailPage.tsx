@@ -2,7 +2,6 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
 import { services } from "@/data/services";
 import Seo from "@/components/Seo";
@@ -18,7 +17,7 @@ const ServiceDetailPage = ({ serviceSlug }: ServiceDetailPageProps) => {
 
   if (!service) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="flex flex-col">
         <Seo
           title={`${service.title} | Air Cool Dynamics`}
           description={service.shortDescription}
@@ -35,13 +34,12 @@ const ServiceDetailPage = ({ serviceSlug }: ServiceDetailPageProps) => {
             </Link>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       <Navbar />
       <main className="flex-1">
         {/* Banner */}
@@ -111,7 +109,6 @@ const ServiceDetailPage = ({ serviceSlug }: ServiceDetailPageProps) => {
 
         <CTABanner />
       </main>
-      <Footer />
     </div>
   );
 };

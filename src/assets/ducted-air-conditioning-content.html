@@ -171,13 +171,6 @@ td{color:var(--ink-2)}
 .refs ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
 .refs a{color:var(--ink-2)}
 
-footer{background:var(--footer);color:#aeb8c3;font-size:.9rem}
-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-block:52px 28px}
-footer h3{color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-footer a{color:#dfe6ee;text-decoration:none}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer .legal{grid-column:1/-1;border-top:1px solid #2a3642;padding-top:18px;font-size:.82rem}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script type="application/ld+json">
@@ -274,7 +267,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2a3642;padding-top:18px;fon
 </div></div>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/">Air Cool <span>Dynamics</span></a>
+   <a class="brand" href="/" aria-label="Air Cool Dynamics home"><img src="/images/homepage-logo.webp" width="116"
+        height="52" alt="Air Cool Dynamics logo"></a>
   <nav aria-label="Main"><ul>
     <li><a href="/services" aria-current="page">Services</a></li>
     <li><a href="/about">About</a></li>
@@ -720,21 +714,3 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2a3642;padding-top:18px;fon
 </section>
 
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <h3>Air Cool Dynamics</h3>
-      <ul><li>1/3 Eversley Ave, Enfield SA 5085</li><li><a href="tel:1300019568">1300 019 568</a> · <a href="tel:0490089857">0490 089 857</a></li><li><a href="mailto:aircooldynamics@gmail.com">aircooldynamics@gmail.com</a></li><li>Mon–Fri 7am–6pm · Sat–Sun 9am–3pm</li></ul>
-    </div>
-    <div>
-      <h3>Services</h3>
-      <ul><li><a href="/services/central-ducted-air-conditioning" aria-current="page">Ducted Air Conditioning</a></li><li><a href="/services/split-type-air-conditioning">Split System Air Conditioning</a></li><li><a href="/services/evaporative-air-conditioning">Evaporative Air Conditioning</a></li><li><a href="/services/service-maintenance">Service &amp; Maintenance</a></li><li><a href="/services/replacement">Replacement</a></li><li><a href="/services/fridge-coolroom">Fridge &amp; Coolroom</a></li></ul>
-    </div>
-    <div>
-      <h3>Accreditations</h3>
-      <ul><li>ABN 98 460 798 152</li><li>SA licence BLD353665</li><li>Refrigerant Trading Authorisation AU069541</li></ul>
-    </div>
-    <p class="legal">© 2026 Air Cool Dynamics. All rights reserved.</p>
-  </div>
-</footer>

@@ -1,5 +1,4 @@
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
 import ServiceCard from "@/components/ServiceCard";
 import { services } from "@/data/services";
@@ -7,7 +6,7 @@ import Seo from "@/components/Seo";
 
 const ServicesPage = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       <Seo
         title="Air Conditioning & Heating Services Adelaide | Air Cool Dynamics"
         description="Explore ducted air conditioning, evaporative cooling, ducted gas heating, split systems, maintenance and commercial refrigeration services in Adelaide."
@@ -39,7 +38,6 @@ const ServicesPage = () => {
 
         <CTABanner />
       </main>
-      <Footer />
     </div>
   );
 };

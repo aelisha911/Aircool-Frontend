@@ -5,6 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import PublicLayout from "./components/PublicLayout";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
 
@@ -34,17 +35,6 @@ const App = () => (
         <ScrollToTop />
         <Suspense fallback={<main className="min-h-screen" />}>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/services/central-ducted-air-conditioning" element={<DuctedAirConditioning />} />
-            <Route path="/services/ducted-gas-heating-adelaide" element={<DuctedGasHeating />} />
-            <Route path="/services/evaporative-air-conditioning" element={<EvaporateAirConditioning />} />
-            <Route path="/services/evaporative-cooler" element={<Navigate to="/services/evaporative-air-conditioning" replace />} />
-            <Route path="/services/split-type-air-conditioning" element={<SplitSystemInstallation />} />
-            <Route path="/services/split-type-air-conditioning-unit" element={<Navigate to="/services/split-type-air-conditioning" replace />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route
               path="/admin"
@@ -59,8 +49,21 @@ const App = () => (
               <Route path="discounts" element={<AdminDiscountsPage />} />
               <Route path="reviews" element={<AdminReviewsPage />} />
             </Route>
-            <Route path="/blogs" element={<BlogsPage />} />
-            <Route path="*" element={<NotFound />} />
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<Index />} />
+              <Route path="/services/central-ducted-air-conditioning" element={<DuctedAirConditioning />} />
+              <Route path="/services/ducted-gas-heating-adelaide" element={<DuctedGasHeating />} />
+              <Route path="/services/evaporative-air-conditioning" element={<EvaporateAirConditioning />} />
+              <Route path="/services/evaporative-cooler" element={<Navigate to="/services/evaporative-air-conditioning" replace />} />
+              <Route path="/services/split-type-air-conditioning" element={<SplitSystemInstallation />} />
+              <Route path="/services/split-type-air-conditioning-unit" element={<Navigate to="/services/split-type-air-conditioning" replace />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:slug" element={<ServiceDetailPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/blogs" element={<BlogsPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
           </Routes>
         </Suspense>
       </BrowserRouter>

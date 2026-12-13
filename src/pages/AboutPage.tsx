@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Target, Eye, Award, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
 import aboutTeam from "@/assets/about.jpg";
 import aboutVideo from "@/assets/about-video.mp4";
@@ -16,7 +15,7 @@ const stats = [
 
 const AboutPage = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       <Navbar />
       <main className="flex-1">
         <section className="relative overflow-hidden py-20 md:py-28">
@@ -219,7 +218,6 @@ const AboutPage = () => {
 
         <CTABanner />
       </main>
-      <Footer />
     </div>
   );
 };
