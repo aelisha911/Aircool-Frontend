@@ -25,7 +25,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%
   }
 
@@ -118,43 +117,6 @@
     padding: 84px 0
   }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .75s ease, transform .75s cubic-bezier(.2, .65, .3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .reveal.reveal-left {
-    transform: translateX(-28px)
-  }
-
-  .reveal.reveal-right {
-    transform: translateX(28px)
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translate(0)
-  }
-
-  .scroll-progress {
-    position: fixed;
-    inset: 0 0 auto;
-    height: 3px;
-    z-index: 90;
-    background: linear-gradient(90deg, var(--orange), #ffb070);
-    transform: scaleX(var(--scroll-progress, 0));
-    transform-origin: left center;
-    box-shadow: 0 0 12px rgba(240, 120, 24, .38);
-    pointer-events: none
-  }
-
-  .hero .wrap {
-    transform: translate3d(0, var(--hero-offset, 0px), 0);
-    will-change: transform
-  }
-
   .card,
   .review,
   .panel,
@@ -162,47 +124,6 @@
   .reason {
     position: relative;
     overflow: hidden
-  }
-
-  .card::after,
-  .review::after,
-  .panel::after,
-  .steps li::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .24) 48%, transparent 76%);
-    transform: translateX(-130%);
-    transition: transform .8s cubic-bezier(.2, .65, .3, 1);
-    pointer-events: none
-  }
-
-  .card:hover::after,
-  .review:hover::after,
-  .panel:hover::after,
-  .steps li:hover::after {
-    transform: translateX(130%)
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none
-    }
-
-    .hero .wrap,
-    .card::after,
-    .review::after,
-    .panel::after,
-    .steps li::after {
-      transform: none
-    }
-
-    .scroll-progress {
-      display: none
-    }
   }
 
   .section-head {
@@ -229,12 +150,7 @@
     text-decoration: none;
     border: 2px solid transparent;
     cursor: pointer;
-    transition: background .15s, transform .15s, border-color .15s;
     line-height: 1.2
-  }
-
-  .btn:hover {
-    transform: translateY(-1px)
   }
 
   .btn-primary {
@@ -602,11 +518,9 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    transition: transform .2s, box-shadow .2s
   }
 
   .card:hover {
-    transform: translateY(-3px);
     box-shadow: 0 2px 4px rgba(21, 31, 40, .06), 0 16px 34px rgba(21, 31, 40, .1)
   }
 
@@ -1179,7 +1093,6 @@
     border-right: 2.5px solid var(--navy);
     border-bottom: 2.5px solid var(--navy);
     transform: translateY(-70%) rotate(45deg);
-    transition: transform .2s
   }
 
   details[open] summary::after {
@@ -1555,12 +1468,6 @@
     }
   }
 
-  @media (prefers-reduced-motion:reduce) {
-    * {
-      transition: none !important;
-      scroll-behavior: auto !important
-    }
-  }
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
