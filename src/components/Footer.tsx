@@ -43,15 +43,17 @@ const Footer = () => {
             <h4 className="site-footer__heading">Services</h4>
             <ul className="site-footer__links">
               {[
-                { label: "Heating & Cooling", path: "/services/heating-cooling" },
-                { label: "Service & Maintenance", path: "/services/service-maintenance" },
-                { label: "Installation", path: "/services/installation-services" },
+                // { label: "Heating & Cooling", path: "/services/heating-cooling" },
+                
+                
                 { label: "Central Ducted Air Conditioning", path: "/services/central-ducted-air-conditioning" },
                 { label: "Split Type AC Unit", path: "/services/split-type-air-conditioning" },
                 { label: "Evaporative Air Conditioning", path: "/services/evaporative-air-conditioning" },
                 { label: "Ducted Gas Heating", path: "/services/ducted-gas-heating-adelaide" },
-                { label: "Fridge & Coolroom", path: "/services/fridge-coolroom" },
-                { label: "Replacement", path: "/services/replacement" },
+                { label: "Air Conditioning Installation & Replacement", path: "/services/installation-services" },
+                { label: "Air Conditioning Service & Repairs", path: "/services/service-maintenance" },
+                { label: "Commercial Air Conditioning", path: "/services/fridge-coolroom" },
+                // { label: "Replacement", path: "/services/replacement" },
               ].map((service) => (
                 <li key={service.path}>
                   <Link to={service.path} className="site-footer__link">
